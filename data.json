@@ -40,14 +40,15 @@
     "accountHolder": "Jainuri / Ismi Khaqiqotun Nisa"
   },
   "musicUrl": "musik.mp3",
-  "photos": {
-   "cover": "cover.jpg",
-   "groom": "pria.jpg",
-   "bride": "wanita.jpg",
-   "gallery1": "galeri1.jpg",
-   "gallery2": "galeri2.jpg",
-   "gallery3": "galeri1.jpg",
-   "gallery4": "galeri4.jpg"
+"photos": {
+  "cover": "cover.jpg",
+  "groom": "pria.jpg",
+  "bride": "wanita.jpg",
+  "gallery1": "galeri1.jpg",
+  "gallery2": "galeri2.jpg",
+  "gallery3": "galeri3.jpg",
+  "gallery4": "galeri4.jpg"
+}
 }
   }
 }
