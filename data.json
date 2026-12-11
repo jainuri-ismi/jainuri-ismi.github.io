@@ -1,0 +1,52 @@
+{
+  "couple": {
+    "groomShort": "Jainuri",
+    "brideShort": "Ismi",
+    "eventDateText": "Ahad, 10 Januari 2027",
+    "groomFull": "Jainuri",
+    "groomChildOrder": "Putra Ketiga dari:",
+    "groomFather": "Muhajir",
+    "groomMother": "Sartinah (RT. 06/RW. 25, Kalirejo, Kab. Lampung Tengah, Lampung)",
+    "brideFull": "Ismi Khaqiqotun Nisa",
+    "brideChildOrder": "Putri Ketiga dari:",
+    "brideFather": "Muhdir Nawawi",
+    "brideMother": "Mustikah (Bina Bumi RT. 01/01, Meraksa Aji, Kab. Tulang Bawang)"
+  },
+  "events": {
+    "akadDate": "Ahad, 10 Januari 2027",
+    "akadTime": "Pukul 08.00 WIB s.d. Selesai",
+    "resepsiDate": "Ahad, 10 Januari 2027",
+    "resepsiTime": "Pukul 11.00 WIB s.d. Selesai",
+    "countdownISO": "2027-01-10T08:00"
+  },
+  "location": {
+    "venueName": "Kediaman Mempelai Wanita",
+    "address": "Bina Bumi RT. 01/01, Kec. Meraksa Aji, Kab. Tulang Bawang, Lampung",
+    "mapsUrl": "https://maps.app.goo.gl/X3w55b6XmMHUQqBY6?g_st=aw",
+    "dresscode": "Nuansa Burgundy / Cream / Putih.",
+    "parkingNote": "Tersedia area parkir di sekitar lokasi acara."
+  },
+  "story": {
+    "story1Title": "Awal Pertemuan",
+    "story1Text": "Berawal dari perkenalan sederhana hingga tumbuh rasa saling menghargai dan keyakinan untuk melangkah bersama.",
+    "story2Title": "Khitbah / Lamaran",
+    "story2Text": "Dengan niat tulus dan restu kedua orang tua, kami mengikat komitmen menuju jenjang pernikahan.",
+    "story3Title": "Ahad, 10 Januari 2027",
+    "story3Text": "Insya Allah hari ini kami mengikat janji suci pernikahan untuk membangun keluarga sakinah, mawaddah, warahmah."
+  },
+  "gift": {
+    "bankName": "BRI",
+    "accountNumber": "-",
+    "accountHolder": "Jainuri / Ismi Khaqiqotun Nisa"
+  },
+  "musicUrl": "musik.mp3",
+  "photos": {
+    "cover": "cover.jpg",
+    "groom": "pria.jpg",
+    "bride": "wanita.jpg",
+    "gallery1": "galeri1.jpg",
+    "gallery2": "cover.jpg",
+    "gallery3": "pria.jpg",
+    "gallery4": "wanita.jpg"
+  }
+}

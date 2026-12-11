@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Jainuri & Ismi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --burgundy-dark: #24040b;
+            --burgundy: #581121;
+            --burgundy-light: #7c1930;
+            --gold: #d4af37;
+            --gold-bright: #fff3b8;
+            --cream: #fcf8f2;
+            --text-dark: #2c1e21;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--burgundy-dark);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #cgi-butterfly-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1100;
+        }
+
+        #cover-glitter-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .gold-sea-canvas {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 210px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        .ambient-lighting {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 40;
+            overflow: hidden;
+        }
+
+        .light-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 236, 153, 0.22) 0%, rgba(212, 175, 55, 0.05) 45%, transparent 70%);
+            filter: blur(22px);
+            animation: driftLight 12s ease-in-out infinite alternate;
+        }
+
+        .orb-1 { width: 350px; height: 350px; top: -80px; left: -80px; }
+        .orb-2 { width: 450px; height: 450px; bottom: -100px; right: -100px; animation-delay: -5s; }
+        .orb-3 { width: 280px; height: 280px; top: 45%; left: 50%; transform: translate(-50%, -50%); animation-duration: 9s; }
+
+        @keyframes driftLight {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+            50% { transform: translate(30px, -25px) scale(1.15); opacity: 0.9; }
+            100% { transform: translate(-20px, 20px) scale(0.95); opacity: 0.65; }
+        }
+
+        .shimmer-gold {
+            background: linear-gradient(110deg, #b8860b 15%, #d4af37 35%, #fff8dc 50%, #d4af37 65%, #996515 85%);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: goldShine 3.8s linear infinite;
+            filter: drop-shadow(0 2px 6px rgba(212, 175, 55, 0.25));
+        }
+
+        @keyframes goldShine {
+            to { background-position: 250% center; }
+        }
+
+        .spinning-glow-circle-bg {
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .spinning-ring-svg {
+            width: 100%;
+            height: 100%;
+            animation: spinCircleRef 9s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.8));
+        }
+
+        @keyframes spinCircleRef {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.06); filter: drop-shadow(0 0 28px rgba(255, 235, 120, 1)); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .main-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: var(--cream);
+            position: relative;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
+            border-left: 1px solid rgba(212, 175, 55, 0.35);
+            border-right: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        #cover {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background-color: var(--burgundy-dark);
+            background-image: radial-gradient(circle at center, rgba(88, 17, 33, 0.85), rgba(20, 2, 6, 0.96)),
+                              url('cover.jpg');
+            background-position: center;
+            background-size: cover;
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+        }
+
+        #cover.hide {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cover-card {
+            width: 100%;
+            max-width: 540px;
+            border: 1.5px solid var(--gold);
+            padding: 45px 25px;
+            border-radius: 16px;
+            background: rgba(30, 3, 9, 0.6);
+            backdrop-filter: blur(6px);
+            text-align: center;
+            box-shadow: 0 0 45px rgba(212, 175, 55, 0.3);
+            position: relative;
+            z-index: 3;
+        }
+
+        .script-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            margin: 10px 0;
+            position: relative;
+            z-index: 4;
+        }
+
+        .cinzel-sub {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 4px;
+            font-size: clamp(0.75rem, 2vw, 0.95rem);
+            color: var(--gold);
+            text-transform: uppercase;
+            position: relative;
+            z-index: 4;
+        }
+
+        .guest-box {
+            margin: 22px auto;
+            padding: 15px 20px;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.12);
+            max-width: 380px;
+            position: relative;
+            z-index: 4;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f3e5ab, #d4af37, #aa8c2c);
+            color: var(--burgundy-dark);
+            border: none;
+            padding: 14px 32px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.55);
+            transition: all 0.35s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            position: relative;
+            z-index: 4;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 8px 30px rgba(255, 230, 128, 0.8);
+        }
+
+        .page-section {
+            padding: clamp(55px, 8vw, 90px) clamp(20px, 5vw, 60px);
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .page-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .theme-page-2 { background: radial-gradient(circle at top center, #581121 0%, #24040b 100%); color: var(--cream); padding-bottom: 140px; }
+        .theme-page-3-4 { background: linear-gradient(135deg, #fbf7f0 0%, #f4eae1 100%); }
+        .theme-page-5 { background: radial-gradient(circle at center, #111c2e 0%, #070c14 100%); color: var(--cream); }
+        .theme-page-6 { background: linear-gradient(180deg, #faebd7 0%, #f5e6d3 100%); }
+        .theme-page-7 { background: linear-gradient(135deg, #382923 0%, #1f1613 100%); color: var(--cream); }
+        .theme-page-8 { background: #ffffff; }
+        .theme-page-9 { background: linear-gradient(180deg, #3d0815 0%, #20020a 100%); color: var(--cream); }
+        .theme-page-10 { background: radial-gradient(circle at bottom, #4a0f1d 0%, #170207 100%); color: var(--cream); padding-bottom: 140px; }
+
+        .section-content-z { position: relative; z-index: 5; }
+
+        h2.section-heading {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+            margin-bottom: 8px;
+        }
+
+        .divider-ornament {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 6px;
+        }
+
+        .grid-2-col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2-col { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .card-luxury {
+            background: var(--white);
+            color: var(--text-dark);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 16px;
+            padding: 35px 25px;
+            box-shadow: 0 12px 35px rgba(59, 9, 20, 0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            animation: floatCard 5s ease-in-out infinite;
+        }
+
+        .card-luxury:nth-child(even) { animation-delay: 2.5s; }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .card-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--burgundy), var(--gold), var(--burgundy));
+        }
+
+        .circle-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            padding: 4px;
+            background: var(--white);
+            margin: 0 auto 18px auto;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+            transition: transform 0.5s ease;
+        }
+
+        .circle-photo:hover { transform: scale(1.06) rotate(3deg); }
+
+        .profile-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.35rem;
+            color: var(--burgundy);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .countdown-container-wrapper {
+            position: relative;
+            max-width: 580px;
+            margin: 30px auto 0 auto;
+            overflow: hidden;
+            padding: 10px;
+            cursor: grab;
+            user-select: none;
+            touch-action: pan-y;
+        }
+
+        .countdown-container-wrapper:active { cursor: grabbing; }
+
+        .countdown-grid {
+            display: flex;
+            gap: 12px;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+        }
+
+        .countdown-box {
+            flex: 1 0 calc(25% - 9px);
+            background: linear-gradient(145deg, #1f355c, #0a1322);
+            color: var(--gold-bright);
+            padding: 18px 8px;
+            border-radius: 12px;
+            border: 1px solid var(--gold);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .countdown-number {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-weight: 700;
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+            color: var(--gold);
+        }
+
+        .swipe-hint {
+            font-size: 0.75rem;
+            color: var(--gold);
+            margin-top: 8px;
+            opacity: 0.85;
+            font-style: italic;
+        }
+
+        .timeline {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 25px;
+            text-align: left;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px; top: 5px; bottom: 5px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--gold), #ffffff);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--cream);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px; top: 24px;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid #382923;
+            box-shadow: 0 0 12px var(--gold);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.6);
+            height: 210px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover { transform: scale(1.05) rotate(1deg); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .gallery-item img:hover { transform: scale(1.12); }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 14px;
+            border: 1px solid #d6c3a5;
+            border-radius: 8px;
+            background: #fffdf9;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        .comment-box {
+            background: rgba(255, 253, 249, 0.12);
+            border-left: 3px solid var(--gold);
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            text-align: left;
+            color: var(--cream);
+        }
+
+        #music-control {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+            color: var(--gold-bright);
+            border: 2px solid var(--gold);
+            width: 52px; height: 52px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1050;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            animation: spinDisc 4s linear infinite paused;
+        }
+
+        #music-control.playing { animation-play-state: running; }
+
+        @keyframes spinDisc {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        footer {
+            background: #120105;
+            color: var(--gold-bright);
+            padding: 35px 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <svg width="0" height="0" style="position:absolute;">
+        <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff3b0" />
+                <stop offset="50%" stop-color="#d4af37" />
+                <stop offset="100%" stop-color="#8c6214" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <canvas id="cgi-butterfly-canvas"></canvas>
+
+    <div class="ambient-lighting">
+        <div class="light-orb orb-1"></div>
+        <div class="light-orb orb-2"></div>
+        <div class="light-orb orb-3"></div>
+    </div>
+
+    <!-- AUDIO LANGSUNG MENGARAH KE musik.mp3 -->
+    <audio id="bg-music" src="musik.mp3" loop preload="auto"></audio>
+
+    <div id="music-control" onclick="toggleMusic()" title="Putar / Hentikan Musik">
+        <i class="fa-solid fa-compact-disc fa-lg"></i>
+    </div>
+
+    <!-- PAGE 1: COVER -->
+    <div id="cover">
+        <canvas id="cover-glitter-canvas"></canvas>
+
+        <div class="spinning-glow-circle-bg">
+            <svg class="spinning-ring-svg" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="85" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" stroke-dasharray="15 8 30 8" opacity="0.85"/>
+                <circle cx="100" cy="100" r="70" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.55"/>
+                <circle cx="100" cy="100" r="55" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-dasharray="20 40" opacity="0.9"/>
+            </svg>
+        </div>
+
+        <div class="cover-card">
+            <p class="cinzel-sub">The Wedding Of</p>
+            <h1 class="script-title shimmer-gold" id="cover-couple-names">Jainuri &amp; Ismi</h1>
+            <p id="cover-event-date" style="font-size: 0.95rem; letter-spacing: 2px; color: var(--gold-bright); position: relative; z-index: 4;">Ahad, 10 Januari 2027</p>
+
+            <div class="guest-box">
+                <p style="font-size: 0.8rem; opacity: 0.85;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                <h3 id="guest-name" style="font-size: 1.25rem; color: var(--gold-bright); margin-top: 5px;">Tamu Undangan</h3>
+            </div>
+
+            <button class="btn-gold" onclick="openInvitation()">
+                <i class="fa-solid fa-envelope-open-text"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-wrapper">
+
+        <!-- PAGE 2: SALAM & KUTIPAN -->
+        <section class="page-section theme-page-2">
+            <div class="section-content-z">
+                <p class="cinzel-sub" style="color: var(--gold-bright); font-weight: 700;">QS. Ar-Rum : 21</p>
+                <div class="divider-ornament">✦ ❦ ✦</div>
+                <p style="max-width: 720px; margin: 0 auto; font-style: italic; font-size: 1.02rem; line-height: 1.8; color: var(--cream);">
+                    “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya diantaramu rasa kasih dan sayang.”
+                </p>
+                <p style="margin-top: 24px; font-weight: 700; font-size: 1.1rem; color: var(--gold-bright);">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+                <p style="max-width: 650px; margin: 10px auto 0 auto; font-size: 0.95rem; line-height: 1.6; opacity: 0.9;">
+                    Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan resepsi pernikahan kami:
+                </p>
+            </div>
+            <canvas class="gold-sea-canvas" id="sea-canvas-1"></canvas>
+        </section>
+
+        <!-- PAGE 3 & 4: MEMPELAI PRIA & WANITA -->
+        <section class="page-section theme-page-3-4">
+            <h2 class="section-heading shimmer-gold">Kedua Mempelai</h2>
+            <div class="divider-ornament">✦ ❦ ✦</div>
+
+            <div class="grid-2-col">
+                <div class="card-luxury">
+                    <img id="photo-groom" src="pria.jpg" alt="Mempelai Pria" class="circle-photo">
+                    <h3 class="profile-name" id="groom-full">Jainuri</h3>
+                    <p id="groom-order" style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putra Ketiga dari:</p>
+                    <p style="font-size: 0.92rem;">Bapak <span id="groom-father">Muhajir</span><br>&amp; Ibu <span id="groom-mother">Sartinah (RT. 06/RW. 25, Kalirejo, Kab. Lampung Tengah, Lampung)</span></p>
+                </div>
+
+                <div class="card-luxury">
+                    <img id="photo-bride" src="wanita.jpg" alt="Mempelai Wanita" class="circle-photo">
+                    <h3 class="profile-name" id="bride-full">Ismi Khaqiqotun Nisa</h3>
+                    <p id="bride-order" style="font-size: 0.85rem; color: var(--burgundy); font-weight: 600; margin-bottom: 8px;">Putri Ketiga dari:</p>
+                    <p style="font-size: 0.92rem;">Bapak <span id="bride-father">Muhdir Nawawi</span><br>&amp; Ibu <span id="bride-mother">Mustikah (Bina Bumi RT. 01/01, Meraksa Aji, Kab. Tulang Bawang)</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: DETAIL ACARA & COUNTDOWN -->
+        <section class="page-section theme-page-5">
+            <h2 class="section-heading shimmer-gold">Yang Insya Alloh Akan Dilaksanakan Pada</h2>
+            <div class="divider-ornament">✦ ❦ ✦</div>
+
+            <div class="grid-2-col">
+                <div class="card-luxury" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: var(--gold);">
+                    <h3 style="color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Akad Nikah</h3>
+                    <p id="akad-date" style="font-weight: 600; font-size: 1rem;">Ahad, 10 Januari 2027</p>
+                    <p id="akad-time" style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 08.00 WIB s.d. Selesai</p>
+                </div>
+
+                <div class="card-luxury" style="background: rgba(255,255,255,0.05); color: var(--cream); border-color: var(--gold);">
+                    <h3 style="color: var(--gold-bright); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 10px;">Resepsi Pernikahan</h3>
+                    <p id="resepsi-date" style="font-weight: 600; font-size: 1rem;">Ahad, 10 Januari 2027</p>
+                    <p id="resepsi-time" style="font-size: 0.92rem; margin-top: 6px; color: #ffd700;">Pukul 11.00 WIB s.d. Selesai</p>
+                </div>
+            </div>
+
+            <div class="countdown-container-wrapper" id="countdown-wrapper">
+                <div class="countdown-grid" id="countdown-grid-track">
+                    <div class="countdown-box"><div id="days" class="countdown-number">00</div><div class="countdown-label">Hari</div></div>
+                    <div class="countdown-box"><div id="hours" class="countdown-number">00</div><div class="countdown-label">Jam</div></div>
+                    <div class="countdown-box"><div id="minutes" class="countdown-number">00</div><div class="countdown-label">Menit</div></div>
+                    <div class="countdown-box"><div id="seconds" class="countdown-number">00</div><div class="countdown-label">Detik</div></div>
+                </div>
+                <p class="swipe-hint">💡 Geser kotak ke kiri / kanan untuk memutar urutan waktu</p>
+            </div>
+        </section>
+
+        <!-- PAGE 6: PETA & PANDUAN LOKASI -->
+        <section class="page-section theme-page-6">
+            <h2 class="section-heading shimmer-gold">Lokasi &amp; Panduan</h2>
+            <div class="divider-ornament">✦ ❦ ✦</div>
+            <div class="card-luxury" style="max-width: 720px; margin: 0 auto;">
+                <h3 id="venue-name" style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.25rem; margin-bottom: 8px;">Kediaman Mempelai Wanita</h3>
+                <p id="venue-address" style="font-size: 0.95rem; margin-bottom: 20px;">Bina Bumi RT. 01/01, Kec. Meraksa Aji, Kab. Tulang Bawang, Lampung</p>
+
+                <a id="venue-maps" href="https://maps.google.com/?q=Bina+Bumi+Meraksa+Aji+Tulang+Bawang" target="_blank" class="btn-gold" style="margin-bottom: 22px;">
+                    <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
+                </a>
+
+                <div style="text-align: left; font-size: 0.88rem; background: rgba(212,175,55,0.12); padding: 15px 18px; border-radius: 10px; border: 1px dashed var(--gold);">
+                    <p style="color: var(--burgundy); font-weight: 700;">Panduan &amp; Informasi Tamu:</p>
+                    <p style="margin-top: 6px;">• <strong>Dresscode:</strong> <span id="venue-dresscode">Nuansa Burgundy / Cream / Putih.</span></p>
+                    <p style="margin-top: 4px;">• <span id="venue-parking">Tersedia area parkir di sekitar lokasi acara.</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 7: KISAH CINTA -->
+        <section class="page-section theme-page-7">
+            <h2 class="section-heading shimmer-gold">Kisah Cinta Kami</h2>
+            <div class="divider-ornament">✦ ❦ ✦</div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <p id="story-1-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">Awal Pertemuan</p>
+                    <p id="story-1-text" style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Berawal dari perkenalan sederhana hingga tumbuh rasa saling menghargai dan keyakinan untuk melangkah bersama.</p>
+                </div>
+                <div class="timeline-item">
+                    <p id="story-2-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">Khitbah / Lamaran</p>
+                    <p id="story-2-text" style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Dengan niat tulus dan restu kedua orang tua, kami mengikat komitmen menuju jenjang pernikahan.</p>
+                </div>
+                <div class="timeline-item">
+                    <p id="story-3-title" style="font-size: 0.85rem; color: var(--gold-bright); font-weight: 700;">Ahad, 10 Januari 2027</p>
+                    <p id="story-3-text" style="font-size: 0.9rem; margin-top: 5px; line-height: 1.6;">Insya Allah hari ini kami mengikat janji suci pernikahan untuk membangun keluarga sakinah, mawaddah, warahmah.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 8: GALERI FOTO -->
+        <section class="page-section theme-page-8">
+            <h2 class="section-heading shimmer-gold">Galeri Momen</h2>
+            <div class="divider-ornament">✦ ❦ ✦</div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img id="photo-gallery-1" src="galeri1.jpg" alt="Galeri 1"></div>
+                <div class="gallery-item"><img id="photo-gallery-2" src="cover.jpg" alt="Galeri 2"></div>
+                <div class="gallery-item"><img id="photo-gallery-3" src="pria.jpg" alt="Galeri 3"></div>
+                <div class="gallery-item"><img id="photo-gallery-4" src="wanita.jpg" alt="Galeri 4"></div>
+            </div>
+        </section>
+
+        <!-- PAGE 9: RSVP & AMPLOP DIGITAL -->
+        <section class="page-section theme-page-9">
+            <h2 class="section-heading shimmer-gold">RSVP &amp; Tanda Kasih</h2>
+            <div class="divider-ornament">✦ ❦ ✦</div>
+
+            <div class="grid-2-col">
+                <div class="card-luxury" style="text-align: left;">
+                    <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.15rem; margin-bottom: 14px; text-align: center;">Konfirmasi Kehadiran</h3>
+                    <input type="text" id="rsvp-name" placeholder="Nama Lengkap Tamu">
+                    <select id="rsvp-status">
+                        <option value="Hadir">Insya Allah Hadir</option>
+                        <option value="Tidak Hadir">Berhalangan Hadir</option>
+                    </select>
+                    <button class="btn-gold" style="width: 100%;" onclick="sendRSVP()">Kirim Konfirmasi</button>
+                </div>
+
+                <div class="card-luxury">
+                    <h3 style="color: var(--burgundy); font-family: 'Cinzel', serif; font-size: 1.15rem; margin-bottom: 10px;">Amplop Digital</h3>
+                    <p style="font-size: 0.86rem; margin-bottom: 15px; line-height: 1.5;">Doa restu Anda adalah karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, dapat melalui rekening berikut:</p>
+
+                    <div style="background: rgba(212,175,55,0.12); border: 1px solid var(--gold); padding: 14px; border-radius: 10px;">
+                        <p style="font-size: 0.9rem; font-weight: 700; color: var(--burgundy);"><span id="bank-name">BRI</span> - <span id="rek-num">-</span></p>
+                        <p style="font-size: 0.85rem; margin: 4px 0 10px 0;">a.n. <span id="rek-holder">Jainuri / Ismi Khaqiqotun Nisa</span></p>
+                        <button class="btn-gold" style="padding: 8px 18px; font-size: 0.78rem;" onclick="copyRek()">
+                            <i class="fa-regular fa-copy"></i> Salin No. Rekening
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 10: UCAPAN & PENUTUP -->
+        <section class="page-section theme-page-10">
+            <div class="section-content-z">
+                <h2 class="section-heading shimmer-gold">Ucapan &amp; Doa Restu</h2>
+                <div class="divider-ornament">✦ ❦ ✦</div>
+
+                <div class="card-luxury" style="max-width: 680px; margin: 0 auto; text-align: left; background: rgba(255,255,255,0.06); color: var(--cream); border-color: var(--gold);">
+                    <input type="text" id="wish-name" placeholder="Nama Anda" style="background:#fff; color:#333;">
+                    <textarea id="wish-text" rows="3" placeholder="Tuliskan ucapan selamat &amp; doa restu untuk kedua mempelai..." style="background:#fff; color:#333;"></textarea>
+                    <button class="btn-gold" style="width: 100%;" onclick="postWish()">Kirim Ucapan</button>
+
+                    <div id="wishes-container" style="margin-top: 22px; max-height: 220px; overflow-y: auto;">
+                        <div class="comment-box">
+                            <p style="font-size: 0.85rem; font-weight: 700; color: var(--gold-bright);">Ahmad Fauzi</p>
+                            <p style="font-size: 0.85rem; margin-top: 4px;">Barakallahu lakuma wa baraka 'alaikuma. Semoga menjadi keluarga sakinah mawaddah warahmah!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="max-width: 620px; margin: 35px auto 0 auto; font-size: 0.95rem; line-height: 1.7; color: var(--cream);">
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+                </p>
+                <p style="font-family: 'Cinzel', serif; font-weight: 700; color: var(--gold-bright); margin-top: 15px;">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+                <p class="script-title shimmer-gold" id="footer-couple-names" style="font-size: 2.8rem; margin-top: 15px;">Jainuri &amp; Ismi</p>
+            </div>
+            <canvas class="gold-sea-canvas" id="sea-canvas-2"></canvas>
+        </section>
+
+        <footer>
+            <p>Digital Wedding Invitation &copy; 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        let targetDate = new Date("2027-01-10T08:00:00").getTime();
+        let userPausedMusic = false;
+
+        /* ==============================================================
+           0. SISTEM SMART AUTOPLAY MUSIK (OTOMATIS + SENTUHAN PERTAMA)
+           ============================================================== */
+        function tryPlayMusic() {
+            if (userPausedMusic) return;
+            const music = document.getElementById('bg-music');
+            const btn = document.getElementById('music-control');
+            if (!music) return;
+
+            music.play().then(() => {
+                btn.classList.add('playing');
+                removeAutoplayListeners();
+            }).catch(() => {
+                // Menunggu sentuhan pertama di layar jika browser memblokir autoplay awal
+            });
+        }
+
+        function removeAutoplayListeners() {
+            ['click', 'touchstart', 'keydown'].forEach(evt => {
+                document.removeEventListener(evt, tryPlayMusic);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', tryPlayMusic);
+        window.addEventListener('load', tryPlayMusic);
+
+        ['click', 'touchstart', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, tryPlayMusic, { passive: true });
+        });
+
+        /* ==============================================================
+           1. MUAT DATA & FOTO OTOMATIS DARI data.json
+           ============================================================== */
+        async function loadWeddingData() {
+            try {
+                const res = await fetch('data.json?v=' + Date.now());
+                if (!res.ok) return;
+                const data = await res.json();
+
+                if (data.couple) {
+                    const pairText = `${data.couple.groomShort} & ${data.couple.brideShort}`;
+                    document.title = `The Wedding of ${pairText}`;
+                    document.getElementById('cover-couple-names').textContent = pairText;
+                    document.getElementById('footer-couple-names').textContent = pairText;
+                    document.getElementById('cover-event-date').textContent = data.couple.eventDateText;
+
+                    document.getElementById('groom-full').textContent = data.couple.groomFull;
+                    document.getElementById('groom-order').textContent = data.couple.groomChildOrder;
+                    document.getElementById('groom-father').textContent = data.couple.groomFather;
+                    document.getElementById('groom-mother').textContent = data.couple.groomMother;
+
+                    document.getElementById('bride-full').textContent = data.couple.brideFull;
+                    document.getElementById('bride-order').textContent = data.couple.brideChildOrder;
+                    document.getElementById('bride-father').textContent = data.couple.brideFather;
+                    document.getElementById('bride-mother').textContent = data.couple.brideMother;
+                }
+
+                if (data.events) {
+                    document.getElementById('akad-date').textContent = data.events.akadDate;
+                    document.getElementById('akad-time').textContent = data.events.akadTime;
+                    document.getElementById('resepsi-date').textContent = data.events.resepsiDate;
+                    document.getElementById('resepsi-time').textContent = data.events.resepsiTime;
+                    if (data.events.countdownISO) {
+                        const parsed = new Date(data.events.countdownISO).getTime();
+                        if (!isNaN(parsed)) targetDate = parsed;
+                    }
+                }
+
+                if (data.location) {
+                    document.getElementById('venue-name').textContent = data.location.venueName;
+                    document.getElementById('venue-address').textContent = data.location.address;
+                    document.getElementById('venue-maps').href = data.location.mapsUrl;
+                    document.getElementById('venue-dresscode').textContent = data.location.dresscode;
+                    document.getElementById('venue-parking').textContent = data.location.parkingNote;
+                }
+
+                if (data.story) {
+                    document.getElementById('story-1-title').textContent = data.story.story1Title;
+                    document.getElementById('story-1-text').textContent = data.story.story1Text;
+                    document.getElementById('story-2-title').textContent = data.story.story2Title;
+                    document.getElementById('story-2-text').textContent = data.story.story2Text;
+                    document.getElementById('story-3-title').textContent = data.story.story3Title;
+                    document.getElementById('story-3-text').textContent = data.story.story3Text;
+                }
+
+                if (data.gift) {
+                    document.getElementById('bank-name').textContent = data.gift.bankName;
+                    document.getElementById('rek-num').textContent = data.gift.accountNumber;
+                    document.getElementById('rek-holder').textContent = data.gift.accountHolder;
+                }
+
+                if (data.musicUrl && !data.musicUrl.includes('bensound.com')) {
+                    const audioEl = document.getElementById('bg-music');
+                    const currentAttr = audioEl.getAttribute('src') || '';
+                    if (currentAttr !== data.musicUrl) {
+                        const wasPlaying = !audioEl.paused;
+                        audioEl.src = data.musicUrl;
+                        if (wasPlaying || document.getElementById('cover').classList.contains('hide')) {
+                            tryPlayMusic();
+                        }
+                    }
+                }
+
+                if (data.photos) {
+                    if (data.photos.cover) {
+                        document.getElementById('cover').style.backgroundImage =
+                            `radial-gradient(circle at center, rgba(88, 17, 33, 0.85), rgba(20, 2, 6, 0.96)), url('${data.photos.cover}')`;
+                    }
+                    if (data.photos.groom) document.getElementById('photo-groom').src = data.photos.groom;
+                    if (data.photos.bride) document.getElementById('photo-bride').src = data.photos.bride;
+                    if (data.photos.gallery1) document.getElementById('photo-gallery-1').src = data.photos.gallery1;
+                    if (data.photos.gallery2) document.getElementById('photo-gallery-2').src = data.photos.gallery2;
+                    if (data.photos.gallery3) document.getElementById('photo-gallery-3').src = data.photos.gallery3;
+                    if (data.photos.gallery4) document.getElementById('photo-gallery-4').src = data.photos.gallery4;
+                }
+            } catch (err) {
+                console.log('Menggunakan data default bawaan.');
+            }
+        }
+        loadWeddingData();
+
+        /* ==============================================================
+           2. ENGINE KUPU-KUPU 3D CGI BIRU & PINK BERCAHAYA
+           ============================================================== */
+        const bfCanvas = document.getElementById('cgi-butterfly-canvas');
+        const bfCtx = bfCanvas.getContext('2d');
+
+        function resizeBfCanvas() {
+            bfCanvas.width = window.innerWidth;
+            bfCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBfCanvas);
+        resizeBfCanvas();
+
+        const stardust = [];
+        const cgiButterflies = [];
+
+        const CGI_PALETTES = {
+            blue: {
+                core: '#ffffff', mid: '#6beeff', edge: '#0066ff', rim: '#b8f7ff',
+                glow: 'rgba(0, 175, 255, 0.95)', ribbonOuter: 'rgba(0, 120, 255,',
+                ribbonInner: 'rgba(130, 235, 255,', backdrop: 'rgba(6, 24, 65,',
+                sparks: ['#ffffff', '#9ef5ff', '#29b6ff']
+            },
+            pink: {
+                core: '#ffffff', mid: '#ff8cf0', edge: '#c800ff', rim: '#ffd1fa',
+                glow: 'rgba(235, 45, 255, 0.95)', ribbonOuter: 'rgba(205, 20, 245,',
+                ribbonInner: 'rgba(255, 165, 245,', backdrop: 'rgba(55, 8, 68,',
+                sparks: ['#ffffff', '#ffb8f6', '#e838ff']
+            }
+        };
+
+        const FOREWING_PATH = [
+            [7, 1], [15, 9], [19, 21], [15, 31], [8, 34],
+            [2, 31], [-2, 25], [-5, 17], [-6, 9], [-2, 1]
+        ];
+        const HINDWING_PATH = [
+            [-1, 1], [-8, 11], [-16, 19], [-23, 17],
+            [-29, 13], [-24, 10], [-21, 5], [-14, 1]
+        ];
+
+        function projectPoint3D(lx, ly, side, flapAngle, pitch, roll, yaw) {
+            const y1 = side * ly * Math.cos(flapAngle);
+            const z1 = ly * Math.sin(flapAngle);
+            const x1 = lx;
+
+            const y2 = y1 * Math.cos(roll) - z1 * Math.sin(roll);
+            const z2 = y1 * Math.sin(roll) + z1 * Math.cos(roll);
+            const x2 = x1;
+
+            const x3 = x2 * Math.cos(pitch) + z2 * Math.sin(pitch);
+            const z3 = -x2 * Math.sin(pitch) + z2 * Math.cos(pitch);
+            const y3 = y2;
+
+            const x4 = x3 * Math.cos(yaw) - y3 * Math.sin(yaw);
+            const y4 = x3 * Math.sin(yaw) + y3 * Math.cos(yaw);
+
+            const focal = 260;
+            const persp = focal / (focal - z3);
+            return { x: x4 * persp, y: y4 * persp, z: z3 };
+        }
+
+        class StarParticle {
+            constructor(x, y, palette, burst = false) {
+                this.x = x; this.y = y;
+                const a = Math.random() * Math.PI * 2;
+                const spd = burst ? (0.6 + Math.random() * 2.4) : (0.1 + Math.random() * 0.55);
+                this.vx = Math.cos(a) * spd;
+                this.vy = Math.sin(a) * spd + (burst ? 0 : 0.1);
+                this.size = burst ? (1.1 + Math.random() * 2.0) : (0.7 + Math.random() * 1.6);
+                this.alpha = 1;
+                this.decay = burst ? 0.024 : (0.011 + Math.random() * 0.01);
+                this.color = palette.sparks[Math.floor(Math.random() * palette.sparks.length)];
+                this.phase = Math.random() * 10;
+                this.isCross = Math.random() > 0.78;
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy; this.alpha -= this.decay;
+            }
+            draw(ctx) {
+                if (this.alpha <= 0) return;
+                const twinkle = 0.45 + 0.55 * Math.sin(Date.now() * 0.022 + this.phase);
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha * twinkle);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 8; ctx.shadowColor = this.color;
+                if (this.isCross) {
+                    const r = this.size * 2.3;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x - r, this.y); ctx.lineTo(this.x + r, this.y);
+                    ctx.moveTo(this.x, this.y - r); ctx.lineTo(this.x, this.y + r);
+                    ctx.strokeStyle = this.color; ctx.lineWidth = 0.9; ctx.stroke();
+                } else {
+                    ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        class RealCgiButterfly {
+            constructor(colorKey, phaseShift = 0) {
+                this.palette = CGI_PALETTES[colorKey];
+                this.phaseShift = phaseShift;
+                this.trail = [];
+                this.reset(true);
+            }
+            reset(initial = false) {
+                const w = bfCanvas.width, h = bfCanvas.height;
+                const fromLeft = Math.random() < 0.5;
+                this.x = initial ? (w * (0.15 + Math.random() * 0.7)) : (fromLeft ? -50 : w + 50);
+                this.y = h * (0.22 + Math.random() * 0.58);
+                this.baseVx = fromLeft ? (1.45 + Math.random() * 0.85) : -(1.45 + Math.random() * 0.85);
+                this.baseVy = -0.25 - Math.random() * 0.35;
+                this.t = Math.random() * 100;
+                this.freq = 0.024 + Math.random() * 0.012;
+                this.ampY = 1.35 + Math.random() * 0.95;
+                this.flapFreq = 0.31 + Math.random() * 0.06;
+                this.scale = 0.95 + Math.random() * 0.28;
+                this.trail = [];
+                this.spawnBurst = 22;
+            }
+            update() {
+                this.t += 1;
+                const vyWave = Math.sin(this.t * this.freq + this.phaseShift) * this.ampY;
+                const vxWave = Math.cos(this.t * this.freq * 0.65 + this.phaseShift) * 0.45;
+                this.vx = this.baseVx + vxWave;
+                this.vy = this.baseVy + vyWave;
+                this.x += this.vx; this.y += this.vy;
+
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 42) this.trail.shift();
+
+                if (this.spawnBurst > 0) {
+                    this.spawnBurst--;
+                    for (let i = 0; i < 3; i++) stardust.push(new StarParticle(this.x, this.y, this.palette, true));
+                }
+                for (let i = 0; i < 2; i++) {
+                    stardust.push(new StarParticle(this.x + (Math.random() - 0.5) * 18, this.y + (Math.random() - 0.5) * 18, this.palette, false));
+                }
+                const pad = 130;
+                if (this.x < -pad || this.x > bfCanvas.width + pad || this.y < -pad || this.y > bfCanvas.height + pad) this.reset(false);
+            }
+            drawTrail(ctx) {
+                if (this.trail.length < 4) return;
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                for (let i = 1; i < this.trail.length - 1; i++) {
+                    const ratio = i / this.trail.length;
+                    const p0 = this.trail[i - 1], p1 = this.trail[i], p2 = this.trail[i + 1];
+                    const midX = (p1.x + p2.x) * 0.5, midY = (p1.y + p2.y) * 0.5;
+                    const prevMidX = (p0.x + p1.x) * 0.5, prevMidY = (p0.y + p1.y) * 0.5;
+
+                    ctx.beginPath(); ctx.moveTo(prevMidX, prevMidY); ctx.quadraticCurveTo(p1.x, p1.y, midX, midY);
+                    ctx.strokeStyle = this.palette.ribbonOuter + (ratio * 0.14) + ')'; ctx.lineWidth = ratio * 22; ctx.stroke();
+
+                    ctx.beginPath(); ctx.moveTo(prevMidX, prevMidY); ctx.quadraticCurveTo(p1.x, p1.y, midX, midY);
+                    ctx.strokeStyle = this.palette.ribbonInner + (ratio * 0.28) + ')'; ctx.lineWidth = ratio * 7; ctx.stroke();
+                }
+                ctx.restore();
+            }
+            drawButterfly(ctx) {
+                const yaw = Math.atan2(this.vy, this.vx);
+                const flapAngle = 0.35 + Math.sin(this.t * this.flapFreq) * 0.72;
+                const pitch = -0.52;
+                const roll = Math.sin(this.t * this.freq + this.phaseShift) * 0.32;
+
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.scale(this.scale, this.scale);
+
+                const aura = ctx.createRadialGradient(0, 0, 2, 0, 0, 38);
+                aura.addColorStop(0, this.palette.glow);
+                aura.addColorStop(0.5, this.palette.backdrop + '0.26)');
+                aura.addColorStop(1, 'transparent');
+                ctx.fillStyle = aura;
+                ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fill();
+
+                ctx.globalCompositeOperation = 'lighter';
+                ctx.shadowBlur = 16; ctx.shadowColor = this.palette.edge;
+
+                const leftSample = projectPoint3D(0, 15, -1, flapAngle, pitch, roll, yaw);
+                const rightSample = projectPoint3D(0, 15, 1, flapAngle, pitch, roll, yaw);
+
+                if (leftSample.z < rightSample.z) {
+                    this.renderWing3D(ctx, -1, flapAngle, pitch, roll, yaw, 0.85);
+                    this.renderWing3D(ctx, 1, flapAngle, pitch, roll, yaw, 1.0);
+                } else {
+                    this.renderWing3D(ctx, 1, flapAngle, pitch, roll, yaw, 0.85);
+                    this.renderWing3D(ctx, -1, flapAngle, pitch, roll, yaw, 1.0);
+                }
+
+                const head = projectPoint3D(10, 0, 1, 0, pitch, roll, yaw);
+                const tail = projectPoint3D(-14, 0, 1, 0, pitch, roll, yaw);
+                const antL1 = projectPoint3D(14, 3, -1, 0.2, pitch, roll, yaw);
+                const antL2 = projectPoint3D(18, 6, -1, 0.2, pitch, roll, yaw);
+                const antR1 = projectPoint3D(14, 3, 1, 0.2, pitch, roll, yaw);
+                const antR2 = projectPoint3D(18, 6, 1, 0.2, pitch, roll, yaw);
+
+                ctx.strokeStyle = this.palette.rim; ctx.lineWidth = 1.1;
+                ctx.beginPath();
+                ctx.moveTo(head.x, head.y); ctx.quadraticCurveTo(antL1.x, antL1.y, antL2.x, antL2.y);
+                ctx.moveTo(head.x, head.y); ctx.quadraticCurveTo(antR1.x, antR1.y, antR2.x, antR2.y);
+                ctx.stroke();
+
+                ctx.strokeStyle = this.palette.core; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(head.x, head.y); ctx.lineTo(tail.x, tail.y); ctx.stroke();
+                ctx.restore();
+            }
+            renderWing3D(ctx, side, flapAngle, pitch, roll, yaw, depthAlpha) {
+                const fwPts = FOREWING_PATH.map(p => projectPoint3D(p[0], p[1], side, flapAngle, pitch, roll, yaw));
+                const hwPts = HINDWING_PATH.map(p => projectPoint3D(p[0], p[1], side, flapAngle, pitch, roll, yaw));
+                const tip = fwPts[3];
+
+                const grad = ctx.createLinearGradient(0, 0, tip.x, tip.y);
+                grad.addColorStop(0, this.palette.core);
+                grad.addColorStop(0.35, this.palette.mid);
+                grad.addColorStop(1, this.palette.edge);
+
+                this.strokeAndFillPolygon(ctx, hwPts, grad, depthAlpha * 0.85);
+                this.strokeAndFillPolygon(ctx, fwPts, grad, depthAlpha);
+
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)'; ctx.lineWidth = 0.75;
+                ctx.beginPath();
+                ctx.moveTo(fwPts[0].x, fwPts[0].y); ctx.quadraticCurveTo(fwPts[2].x * 0.6, fwPts[2].y * 0.6, fwPts[3].x, fwPts[3].y);
+                ctx.moveTo(fwPts[0].x, fwPts[0].y); ctx.quadraticCurveTo(fwPts[5].x * 0.6, fwPts[5].y * 0.6, fwPts[5].x, fwPts[5].y);
+                ctx.moveTo(hwPts[0].x, hwPts[0].y); ctx.quadraticCurveTo(hwPts[3].x * 0.6, hwPts[3].y * 0.6, hwPts[4].x, hwPts[4].y);
+                ctx.stroke();
+            }
+            strokeAndFillPolygon(ctx, pts, fillGrad, alpha) {
+                ctx.save();
+                ctx.globalAlpha = 0.86 * alpha;
+                ctx.fillStyle = fillGrad;
+                ctx.strokeStyle = this.palette.rim; ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for (let i = 1; i < pts.length; i++) {
+                    const xc = (pts[i].x + pts[(i + 1) % pts.length].x) * 0.5;
+                    const yc = (pts[i].y + pts[(i + 1) % pts.length].y) * 0.5;
+                    ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+                }
+                ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        cgiButterflies.push(new RealCgiButterfly('blue', 0));
+        cgiButterflies.push(new RealCgiButterfly('pink', Math.PI * 0.85));
+        cgiButterflies.push(new RealCgiButterfly('blue', 2.1));
+        cgiButterflies.push(new RealCgiButterfly('pink', 4.4));
+
+        function animateCgiButterflies() {
+            bfCtx.clearRect(0, 0, bfCanvas.width, bfCanvas.height);
+            cgiButterflies.forEach(bf => { bf.update(); bf.drawTrail(bfCtx); });
+            for (let i = stardust.length - 1; i >= 0; i--) {
+                stardust[i].update(); stardust[i].draw(bfCtx);
+                if (stardust[i].alpha <= 0) stardust.splice(i, 1);
+            }
+            cgiButterflies.forEach(bf => bf.drawButterfly(bfCtx));
+            requestAnimationFrame(animateCgiButterflies);
+        }
+        animateCgiButterflies();
+
+        /* ==============================================================
+           3. ANIMASI PUSARAN GLITTER DI COVER
+           ============================================================== */
+        const glitterCanvas = document.getElementById('cover-glitter-canvas');
+        const gCtx = glitterCanvas.getContext('2d');
+        let gParticles = [];
+
+        function resizeGlitter() {
+            glitterCanvas.width = window.innerWidth;
+            glitterCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeGlitter);
+        resizeGlitter();
+
+        class GlitterParticle {
+            constructor() { this.reset(); }
+            reset() {
+                this.angle = Math.random() * Math.PI * 2;
+                this.radius = Math.random() * (Math.min(glitterCanvas.width, glitterCanvas.height) * 0.45) + 40;
+                this.speed = (Math.random() * 0.008 + 0.003) * (Math.random() < 0.5 ? 1 : -1);
+                this.size = Math.random() * 4 + 1;
+                this.isBokeh = Math.random() > 0.72;
+                this.alpha = Math.random() * 0.8 + 0.2;
+                this.twinkleSpeed = Math.random() * 0.04 + 0.01;
+                this.colors = ['#fff6cc', '#ffd700', '#ffb703', '#ff9e00', '#ffffff'];
+                this.color = this.colors[Math.floor(Math.random() * this.colors.length)];
+                this.offsetY = (Math.random() - 0.5) * 80;
+            }
+            update() {
+                this.angle += this.speed;
+                this.alpha += Math.sin(Date.now() * this.twinkleSpeed) * 0.02;
+                if (this.alpha < 0.15) this.alpha = 0.15;
+                if (this.alpha > 1) this.alpha = 1;
+            }
+            draw() {
+                const cx = glitterCanvas.width / 2, cy = glitterCanvas.height / 2;
+                const x = cx + Math.cos(this.angle) * this.radius * 1.15;
+                const y = cy + Math.sin(this.angle) * (this.radius * 0.65) + this.offsetY;
+                gCtx.save();
+                gCtx.globalAlpha = this.alpha;
+                if (this.isBokeh) {
+                    const grad = gCtx.createRadialGradient(x, y, 0, x, y, this.size * 2.5);
+                    grad.addColorStop(0, this.color); grad.addColorStop(1, 'transparent');
+                    gCtx.fillStyle = grad;
+                    gCtx.beginPath(); gCtx.arc(x, y, this.size * 2.5, 0, Math.PI * 2); gCtx.fill();
+                } else {
+                    gCtx.fillStyle = this.color; gCtx.shadowBlur = 10; gCtx.shadowColor = '#ffd700';
+                    gCtx.fillRect(x, y, this.size, this.size);
+                }
+                gCtx.restore();
+            }
+        }
+
+        for (let i = 0; i < 140; i++) gParticles.push(new GlitterParticle());
+        function animateGlitter() {
+            gCtx.clearRect(0, 0, glitterCanvas.width, glitterCanvas.height);
+            gParticles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateGlitter);
+        }
+        animateGlitter();
+
+        /* ==============================================================
+           4. ANIMASI GELOMBANG PARTIKEL DEBU EMAS (GOLD SEA)
+           ============================================================== */
+        function initGoldSea(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let time = 0;
+            function resizeSea() { canvas.width = canvas.parentElement.offsetWidth; canvas.height = 200; }
+            window.addEventListener('resize', resizeSea);
+            resizeSea();
+
+            function drawSea() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                time += 0.025;
+                const sunGrad = ctx.createRadialGradient(canvas.width / 2, 30, 5, canvas.width / 2, 30, 180);
+                sunGrad.addColorStop(0, 'rgba(255, 215, 80, 0.35)'); sunGrad.addColorStop(1, 'transparent');
+                ctx.fillStyle = sunGrad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const rows = 14, cols = Math.floor(canvas.width / 14);
+                for (let r = 0; r < rows; r++) {
+                    const depth = r / rows, baseY = 75 + depth * 115;
+                    for (let c = 0; c < cols; c++) {
+                        const x = (c / cols) * canvas.width + (r % 2) * 7;
+                        const wave1 = Math.sin(c * 0.14 + time + r * 0.45) * (10 + depth * 12);
+                        const wave2 = Math.cos(c * 0.08 - time * 0.8 + r) * 6;
+                        const y = baseY + wave1 + wave2;
+                        const size = (1 + depth * 2.4) * (0.7 + 0.5 * Math.sin(time * 2 + c + r));
+                        ctx.beginPath(); ctx.arc(x, y, Math.max(0.6, size), 0, Math.PI * 2);
+                        ctx.fillStyle = depth > 0.75 ? 'rgba(255, 240, 170, 0.85)' : 'rgba(212, 175, 55, 0.65)';
+                        ctx.fill();
+                    }
+                }
+                requestAnimationFrame(drawSea);
+            }
+            drawSea();
+        }
+        initGoldSea('sea-canvas-1');
+        initGoldSea('sea-canvas-2');
+
+        /* ==============================================================
+           5. COUNTDOWN TIMER INTERAKTIF (GESER / ROTASI BERURUTAN)
+           ============================================================== */
+        const gridTrack = document.getElementById('countdown-grid-track');
+        let startX = 0, currentTranslate = 0, isDragging = false;
+
+        gridTrack.addEventListener('pointerdown', (e) => { isDragging = true; startX = e.clientX; gridTrack.style.transition = 'none'; });
+        window.addEventListener('pointermove', (e) => { if (!isDragging) return; currentTranslate = e.clientX - startX; gridTrack.style.transform = `translateX(${currentTranslate}px)`; });
+        window.addEventListener('pointerup', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            gridTrack.style.transition = 'transform 0.4s cubic-bezier(0.25, 1, 0.5, 1)';
+            if (currentTranslate < -60) gridTrack.appendChild(gridTrack.firstElementChild);
+            else if (currentTranslate > 60) gridTrack.insertBefore(gridTrack.lastElementChild, gridTrack.firstElementChild);
+            currentTranslate = 0; gridTrack.style.transform = 'translateX(0px)';
+        });
+
+        /* ==============================================================
+           6. SCROLL REVEAL ANTAR HALAMAN
+           ============================================================== */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.page-section').forEach(section => observer.observe(section));
+
+        /* ==============================================================
+           7. BUKA UNDANGAN, MUSIK, NAMA TAMU, COUNTDOWN, RSVP & UCAPAN
+           ============================================================== */
+        function openInvitation() {
+            document.getElementById('cover').classList.add('hide');
+            userPausedMusic = false;
+            tryPlayMusic();
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            const btn = document.getElementById('music-control');
+            if (music.paused) {
+                userPausedMusic = false;
+                music.play().then(() => btn.classList.add('playing')).catch(() => {});
+            } else {
+                userPausedMusic = true;
+                music.pause();
+                btn.classList.remove('playing');
+            }
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('to');
+        if (guestName) document.getElementById('guest-name').innerText = guestName;
+
+        setInterval(() => {
+            const distance = targetDate - new Date().getTime();
+            if (distance > 0) {
+                document.getElementById('days').innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('minutes').innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('seconds').innerText = Math.floor((distance % (1000 * 60)) / 1000);
+            } else {
+                document.getElementById('days').innerText = '0';
+                document.getElementById('hours').innerText = '0';
+                document.getElementById('minutes').innerText = '0';
+                document.getElementById('seconds').innerText = '0';
+            }
+        }, 1000);
+
+        function copyRek() {
+            const rek = document.getElementById('rek-num').innerText;
+            navigator.clipboard.writeText(rek).then(() => alert('Nomor rekening berhasil disalin: ' + rek));
+        }
+
+        function sendRSVP() {
+            const name = document.getElementById('rsvp-name').value;
+            if (name) {
+                alert('Terima kasih ' + name + ', konfirmasi kehadiran Anda telah dicatat.');
+                document.getElementById('rsvp-name').value = '';
+            } else alert('Silakan masukkan nama Anda terlebih dahulu.');
+        }
+
+        function postWish() {
+            const name = document.getElementById('wish-name').value;
+            const text = document.getElementById('wish-text').value;
+            if (name && text) {
+                const container = document.getElementById('wishes-container');
+                const newComment = document.createElement('div');
+                newComment.className = 'comment-box';
+                newComment.innerHTML = '<p style="font-size: 0.85rem; font-weight: 700; color: var(--gold-bright);">' + name + '</p><p style="font-size: 0.85rem; margin-top: 4px;">' + text + '</p>';
+                container.prepend(newComment);
+                document.getElementById('wish-name').value = '';
+                document.getElementById('wish-text').value = '';
+            } else alert('Mohon isi nama dan pesan ucapan Anda.');
+        }
+    </script>
+</body>
+</html>

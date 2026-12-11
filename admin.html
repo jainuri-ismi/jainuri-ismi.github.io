@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor Undangan Digital - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #1d0409;
+            --burgundy: #4d0e1c;
+            --card-bg: #2b0710;
+            --gold: #d4af37;
+            --gold-bright: #fff2b2;
+            --cream: #fcf8f2;
+            --border-gold: rgba(212, 175, 55, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top, #3b0915 0%, #140206 100%);
+            color: var(--cream);
+            padding: 20px 16px 110px 16px;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; }
+
+        header {
+            text-align: center;
+            padding: 24px 16px;
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            background: rgba(36, 4, 11, 0.85);
+            margin-bottom: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-bright);
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            margin-bottom: 6px;
+        }
+
+        header p { font-size: 0.88rem; opacity: 0.85; }
+
+        .card {
+            background: rgba(43, 7, 16, 0.9);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            padding: 22px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-bright);
+            font-size: 1.15rem;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        @media (min-width: 680px) {
+            .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        @media (min-width: 680px) {
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .form-group { margin-bottom: 12px; }
+        label {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--gold-bright);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="url"],
+        input[type="datetime-local"],
+        textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(20, 2, 6, 0.75);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.35);
+        }
+
+        .token-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+            padding: 0 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: rgba(212, 175, 55, 0.16);
+            color: var(--gold-bright);
+            border: 1px solid var(--gold);
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-secondary:hover { background: rgba(212, 175, 55, 0.3); }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f3e5ab, #d4af37, #aa8c2c);
+            color: #1f0309;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 50px;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.45);
+            transition: transform 0.25s ease;
+        }
+
+        .btn-gold:hover { transform: translateY(-2px); }
+        .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 16px;
+        }
+
+        .photo-box {
+            background: rgba(20, 2, 6, 0.65);
+            border: 1px dashed rgba(212, 175, 55, 0.5);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .photo-preview {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--gold);
+            margin-bottom: 10px;
+            background: #120105;
+        }
+
+        .file-label {
+            display: inline-block;
+            width: 100%;
+            padding: 8px 10px;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+            border-radius: 6px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .file-label:hover { background: rgba(212, 175, 55, 0.35); }
+        input[type="file"] { display: none; }
+
+        .badge-new {
+            display: none;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #7ef7a5;
+            font-weight: 600;
+        }
+
+        .sticky-bar {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: rgba(22, 2, 7, 0.95);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--gold);
+            padding: 14px 20px;
+            z-index: 999;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+        }
+
+        #status-msg {
+            font-size: 0.85rem;
+            color: var(--gold-bright);
+            font-weight: 500;
+        }
+
+        .hint-box {
+            font-size: 0.8rem;
+            background: rgba(212, 175, 55, 0.1);
+            border-left: 3px solid var(--gold);
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            line-height: 1.5;
+            color: #f3e6c8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1><i class="fa-solid fa-wand-magic-sparkles"></i> Editor Undangan Digital</h1>
+        <p>Ubah foto &amp; data pengantin langsung dari perangkat Anda tanpa mengedit kode HTML</p>
+        <div style="margin-top: 14px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="btn-secondary" onclick="loadExistingData()">
+                <i class="fa-solid fa-rotate"></i> Muat Data Saat Ini
+            </button>
+            <a href="index.html" target="_blank" class="btn-secondary">
+                <i class="fa-solid fa-eye"></i> Lihat Hasil Undangan
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. KONEKSI GITHUB -->
+    <div class="card">
+        <div class="card-title"><i class="fa-brands fa-github"></i> 1. Koneksi Repositori GitHub</div>
+        <div class="grid-3">
+            <div class="form-group">
+                <label>Username GitHub</label>
+                <input type="text" id="gh-owner" value="eltisett">
+            </div>
+            <div class="form-group">
+                <label>Nama Repositori</label>
+                <input type="text" id="gh-repo" value="Undangan">
+            </div>
+            <div class="form-group">
+                <label>Branch</label>
+                <input type="text" id="gh-branch" value="main">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>GitHub Personal Access Token (Wajib diisi sekali untuk menyimpan perubahan)</label>
+            <div class="token-row">
+                <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx atau github_pat_xxxx">
+                <button type="button" class="btn-icon" onclick="toggleTokenView()" title="Tampilkan/Sembunyikan Token">
+                    <i class="fa-solid fa-eye" id="eye-icon"></i>
+                </button>
+            </div>
+            <div class="hint-box">
+                Token otomatis tersimpan aman di browser perangkat ini saja. Pastikan token memiliki izin akses <strong>repo</strong> (Classic) atau <strong>Contents: Read &amp; Write</strong> (Fine-grained).
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. UPLOAD FOTO -->
+    <div class="card">
+        <div class="card-title"><i class="fa-solid fa-images"></i> 2. Foto Sampul, Mempelai &amp; Galeri</div>
+        <p style="font-size: 0.82rem; opacity: 0.85; margin-bottom: 14px;">Pilih foto dari galeri HP/PC. Foto otomatis dikompres agar ringan dan cepat dibuka tamu.</p>
+        <div class="photo-grid">
+            <div class="photo-box">
+                <img id="prev-cover" class="photo-preview" src="" alt="Cover">
+                <label class="file-label"><i class="fa-solid fa-upload"></i> Foto Cover Sampul
+                    <input type="file" accept="image/*" onchange="handleFileSelect(this, 'cover')">
+                </label>
+                <div class="badge-new" id="badge-cover">✓ Siap diunggah</div>
+            </div>
+
+            <div class="photo-box">
+                <img id="prev-groom" class="photo-preview" src="" alt="Mempelai Pria">
+                <label class="file-label"><i class="fa-solid fa-upload"></i> Foto Mempelai Pria
+                    <input type="file" accept="image/*" onchange="handleFileSelect(this, 'groom')">
+                </label>
+                <div class="badge-new" id="badge-groom">✓ Siap diunggah</div>
+            </div>
+
+            <div class="photo-box">
+                <img id="prev-bride" class="photo-preview" src="" alt="Mempelai Wanita">
+                <label class="file-label"><i class="fa-solid fa-upload"></i> Foto Mempelai Wanita
+                    <input type="file" accept="image/*" onchange="handleFileSelect(this, 'bride')">
+                </label>
+                <div class="badge-new" id="badge-bride">✓ Siap diunggah</div>
+            </div>
+
+            <div class="photo-box">
+                <img id="prev-gallery1" class="photo-preview" src="" alt="Galeri 1">
+                <label class="file-label"><i class="fa-solid fa-upload"></i> Foto Galeri 1
+                    <input type="file" accept="image/*" onchange="handleFileSelect(this, 'gallery1')">
+                </label>
+                <div class="badge-new" id="badge-gallery1">✓ Siap diunggah</div>
+            </div>
+
+            <div class="photo-box">
+                <img id="prev-gallery2" class="photo-preview" src="" alt="Galeri 2">
+                <label class="file-label"><i class="fa-solid fa-upload"></i> Foto Galeri 2
+                    <input type="file" accept="image/*" onchange="handleFileSelect(this, 'gallery2')">
+                </label>
+                <div class="badge-new" id="badge-gallery2">✓ Siap diunggah</div>
+            </div>
+
+            <div class="photo-box">
+                <img id="prev-gallery3" class="photo-preview" src="" alt="Galeri 3">
+                <label class="file-label"><i class="fa-solid fa-upload"></i> Foto Galeri 3
+                    <input type="file" accept="image/*" onchange="handleFileSelect(this, 'gallery3')">
+                </label>
+                <div class="badge-new" id="badge-gallery3">✓ Siap diunggah</div>
+            </div>
+
+            <div class="photo-box">
+                <img id="prev-gallery4" class="photo-preview" src="" alt="Galeri 4">
+                <label class="file-label"><i class="fa-solid fa-upload"></i> Foto Galeri 4
+                    <input type="file" accept="image/*" onchange="handleFileSelect(this, 'gallery4')">
+                </label>
+                <div class="badge-new" id="badge-gallery4">✓ Siap diunggah</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. DATA MEMPELAI -->
+    <div class="card">
+        <div class="card-title"><i class="fa-solid fa-heart"></i> 3. Data Kedua Mempelai</div>
+        <div class="grid-
