@@ -41,12 +41,13 @@
   },
   "musicUrl": "musik.mp3",
   "photos": {
-    "cover": "cover.jpg",
-    "groom": "pria.jpg",
-    "bride": "wanita.jpg",
-    "gallery1": "galeri1.jpg",
-    "gallery2": "cover.jpg",
-    "gallery3": "pria.jpg",
-    "gallery4": "wanita.jpg"
+   "cover": "cover.jpg",
+   "groom": "pria.jpg",
+   "bride": "wanita.jpg",
+   "gallery1": "galeri1.jpg",
+   "gallery2": "galeri2.jpg",
+   "gallery3": "cover.jpg",
+   "gallery4": "galeri4.jpg"
+}
   }
 }
